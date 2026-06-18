@@ -1,0 +1,77 @@
+<<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bassong Interactive Quiz</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; background-color: hsl(240, 74%, 73%); padding: 20px; }
+        .quiz-container { background: rgb(161, 198, 222); max-width: 500px; margin: auto; padding: 20px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        .question { font-size: 1.2em; margin-bottom: 15px; font-weight: bold; }
+        .choices { display: flex; flex-direction: column; gap: 10px; }
+        .btn { padding: 10px; font-size: 1em; cursor: pointer; border: none; border-radius: 4px; background-color: #007BFF; color: white; transition: 0.3s; }
+        .btn:hover { background-color: #8bcd6d; }
+        #result-container { font-size: 1.5em; font-weight: bold; margin-top: 20px; color: #333; }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <div id="question-container" class="question">
+          question_prompts = [
+    "what color are Africans?\n(a) Red/Green\n(b) Black\n(c) Orange\n\n",
+    "what color are Europeans?\n(a) White\n(b) Magenta\n(c) Yellow\n\n",
+    "what color are Asians?\n(a) White\n(b) Red\n(c) Yellow\n\n"]
+        </div>
+        <div id="choices-container" class="choices"></div>
+        <div id="result-container"></div>
+    </div>
+
+    <script>
+        const questions = [
+            { prompt: "What color are Africans?", answer: "b" },
+            { prompt: "What color are Europeans?", answer: "d" },
+            { prompt: "What color are Asians?", answer: "c" }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            if (currentQuestionIndex < questions.length) {
+                const current = questions[currentQuestionIndex];
+                document.getElementById('question-container').innerText = current.prompt;
+                const choices = ['a', 'b', 'c', 'd'];
+                const choicesContainer = document.getElementById('choices-container');
+                choicesContainer.innerHTML = ''; 
+
+                choices.forEach(choice => {
+                    const button = document.createElement('button');
+                    button.innerText = "Option " + choice.toUpperCase();
+                    button.classList.add('btn');
+                    button.onclick = () => selectAnswer(choice);
+                    choicesContainer.appendChild(button);
+                });
+            } else {
+                showResults();
+            }
+        }
+
+        function selectAnswer(userChoice) {
+            const current = questions[currentQuestionIndex];
+            if (userChoice.toLowerCase() === current.answer.toLowerCase()) {
+                score++;
+            }
+            currentQuestionIndex++;
+            loadQuestion(); 
+        }
+        function showResults() {
+            document.getElementById('question-container').style.display = 'none';
+            document.getElementById('choices-container').style.display = 'none';
+            const resultDiv = document.getElementById('result-container');
+            resultDiv.innerText = `Quiz Complete! Your score: ${score} / ${questions.length}`;
+        }
+        loadQuestion();
+    </script>
+</body>
+</html>
